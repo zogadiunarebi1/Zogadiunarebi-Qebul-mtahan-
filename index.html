@@ -67,22 +67,82 @@ footer strong{color:#1769c2}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">Qəbul İmtahanı</div><button class="menu-btn" onclick="openMenu()">☰</button></div></header>
-<div class="menu-overlay" id="menu"><div class="side-menu"><button class="close-menu" onclick="closeMenu()">×</button><h2>Əlaqə</h2><div class="contact-item"><strong>Telefon nömrəsi</strong><a href="tel:+995555936547">+995 555 93 65 47</a></div><div class="contact-item"><strong>E-poçt</strong><a href="mailto:zogadiunarebiqebul@gmail.com">zogadiunarebiqebul@gmail.com</a></div></div></div>
+
+<header>
+<div class="nav">
+<div class="brand">Qəbul İmtahanı</div>
+<button class="menu-btn" onclick="openMenu()">☰</button>
+</div>
+</header>
+
+<div class="menu-overlay" id="menu">
+<div class="side-menu">
+<button class="close-menu" onclick="closeMenu()">×</button>
+<h2>Əlaqə</h2>
+<div class="contact-item">
+<strong>Telefon nömrəsi</strong>
+<a href="tel:+995555936547">+995 555 93 65 47</a>
+</div>
+<div class="contact-item">
+<strong>E-poçt</strong>
+<a href="mailto:zogadiunarebiqebul@gmail.com">zogadiunarebiqebul@gmail.com</a>
+</div>
+</div>
+</div>
+
 <main>
 <section id="home" class="page active">
-<div class="hero"><div class="hero-tag">Təhsil platforması</div><h1>Öyrənməyə buradan başla!</h1><p>Qaydaları öyrən, mövzuları təkrar et və biliklərini testlərlə yoxla. Uğura doğru ilk addımını at!</p></div>
+<div class="hero">
+<div class="hero-tag">Təhsil platforması</div>
+<h1>Öyrənməyə buradan başla!</h1>
+<p>Qaydaları öyrən, mövzuları təkrar et və biliklərini testlərlə yoxla. Uğura doğru ilk addımını at!</p>
+</div>
 <h2 class="section-title">Tədris <span>bölmələri</span></h2>
 <div class="subjects">
-<button class="subject" onclick="showPage('math')"><div class="subject-icon">📐</div><h3>Riyaziyyat</h3><p>Riyazi qaydalar, izahlar və testlər</p><span class="arrow">Daxil ol →</span></button>
-<button class="subject" onclick="showPage('verbal')"><div class="subject-icon">📚</div><h3>Verbal</h3><p>Verbal dərslər və tapşırıqlar</p><span class="arrow">Daxil ol →</span></button>
+<button class="subject" onclick="showPage('math')">
+<div class="subject-icon">📐</div>
+<h3>Riyaziyyat</h3>
+<p>Riyazi qaydalar, izahlar və testlər</p>
+<span class="arrow">Daxil ol →</span>
+</button>
+<button class="subject" onclick="showPage('verbal')">
+<div class="subject-icon">📚</div>
+<h3>Verbal</h3>
+<p>Verbal dərslər və tapşırıqlar</p>
+<span class="arrow">Daxil ol →</span>
+</button>
 </div>
 </section>
-<section id="math" class="page"><button class="back" onclick="showPage('home')">← Geri</button><h1>Riyaziyyat</h1><p>Öyrənmək istədiyin mövzunu seç.</p><div class="topic-grid" id="topic-list"></div></section>
-<section id="verbal" class="page"><button class="back" onclick="showPage('home')">← Geri</button><div class="card" style="text-align:center;padding:45px 20px"><div style="font-size:55px">📚</div><h2>Verbal bölməsi</h2><p>Bu bölməyə hələlik dərslər əlavə olunmayıb.</p><p style="color:#8090a4">Yeni dərslər tezliklə əlavə ediləcək.</p><button class="primary" style="margin-top:20px;max-width:220px" onclick="showPage('home')">Ana səhifəyə qayıt</button></div></section>
-<section id="lesson" class="page"><button class="back" onclick="showPage('math')">← Mövzulara qayıt</button><div id="lesson-content"></div></section>
+
+<section id="math" class="page">
+<button class="back" onclick="showPage('home')">← Geri</button>
+<h1>Riyaziyyat</h1>
+<p>Öyrənmək istədiyin mövzunu seç.</p>
+<div class="topic-grid" id="topic-list"></div>
+</section>
+
+<section id="verbal" class="page">
+<button class="back" onclick="showPage('home')">← Geri</button>
+<div class="card" style="text-align:center;padding:45px 20px">
+<div style="font-size:55px">📚</div>
+<h2>Verbal bölməsi</h2>
+<p>Bu bölməyə hələlik dərslər əlavə olunmayıb.</p>
+<p style="color:#8090a4">Yeni dərslər tezliklə əlavə ediləcək.</p>
+<button class="primary" style="margin-top:20px;max-width:220px" onclick="showPage('home')">Ana səhifəyə qayıt</button>
+</div>
+</section>
+
+<section id="lesson" class="page">
+<button class="back" onclick="showPage('math')">← Mövzulara qayıt</button>
+<div id="lesson-content"></div>
+</section>
 </main>
-<footer><p>© <span id="year"></span> Bütün hüquqlar qorunur.</p><p>Hazırlayan: <strong>Haldun Məmmədov</strong></p></footer>
+
+<footer>
+<p>© <span id="year"></span> Bütün hüquqlar qorunur.</p>
+<p>Hazırlayan: <strong>Haldun Məmmədov</strong></p>
+</footer>
+
 <script>
 const topics=[
 {title:"Natural ədədlər",symbol:"N",desc:"Saymaq üçün istifadə olunan ədədlər.",rule:"Natural ədədlər saymaq üçün istifadə etdiyimiz ədədlərdir.",formula:"N = {1, 2, 3, 4, 5, 6, ...}",examples:["1 — natural ədəddir.","15 — natural ədəddir.","100 — natural ədəddir.","-5 — natural ədəd deyil.","2,5 — natural ədəd deyil."],note:"Bu saytda N = {1, 2, 3, ...} qəbul edilir. Bəzi dərsliklərdə 0 da natural ədədlərə daxil edilir.",questions:[["Hansı natural ədəddir?",["-4","12","2,5"],1,"12 natural ədəddir."],["Natural ədədlər hansı məqsədlə istifadə olunur?",["Saymaq üçün","Mənfi ədədləri göstərmək üçün","Yalnız kəsrləri göstərmək üçün"],0,"Natural ədədlər saymaq üçün istifadə olunur."]]},
@@ -94,12 +154,209 @@ const topics=[
 {title:"Qarşılıqlı əks Ədədlər",symbol:"a + b = 0",desc:"Cəmləri sıfıra bərabər olan ədədlər.",rule:"Cəmləri sıfıra bərabər olan iki ədədə qarşılıqlı əks ədədlər deyilir. Bu ədədlərin modulları bərabər, işarələri isə fərqli olur.",formula:"a + b = 0\nb = -a",examples:["9 + (-9) = 0","14 + (-14) = 0","-6 + 6 = 0","25 və -25 qarşılıqlı əks ədədlərdir.","4 və -7 qarşılıqlı əks ədədlər deyil."],note:"Qarşılıqlı əks ədədlərin cəmi həmişə sıfır olur.",questions:[["Hansı iki ədədin cəmi sıfırdır?",["-7 və 7","-7 və 8","5 və 5"],0,"-7 + 7 = 0."],["x + 13 = 0 olarsa, x neçədir?",["13","-13","0"],1,"x = -13, çünki -13 + 13 = 0."],["-18 ədədinin qarşılıqlı əksi hansıdır?",["-18","18","1/18"],1,"-18 və 18-in cəmi sıfırdır."]]},
 {title:"Qarşılıqlı Tərs Ədədlər",symbol:"a · 1/a = 1",desc:"Hasilləri 1-ə bərabər olan ədədlər.",rule:"Hasilləri 1-ə bərabər olan iki ədədə qarşılıqlı tərs ədədlər deyilir. Sıfırdan fərqli a ədədinin tərsi 1/a-dır.",formula:"a · 1/a = 1  (a ≠ 0)",examples:["2 və 1/2 qarşılıqlı tərs ədədlərdir: 2 · 1/2 = 1.","5 və 1/5 qarşılıqlı tərs ədədlərdir.","3/4 və 4/3 qarşılıqlı tərs ədədlərdir.","-2 və -1/2 qarşılıqlı tərs ədədlərdir.","0-ın qarşılıqlı tərsi yoxdur."],note:"Ədədin tərsini tapmaq üçün surət və məxrəcin yerini dəyişirik. Sıfırın qarşılıqlı tərsi yoxdur.",questions:[["4 ədədinin qarşılıqlı tərsi hansıdır?",["4","1/4","-4"],1,"4 · 1/4 = 1."],["3/5 kəsrinin qarşılıqlı tərsi hansıdır?",["3/5","5/3","-5/3"],1,"Surət və məxrəcin yerini dəyişirik: 5/3."],["0 ədədinin qarşılıqlı tərsi varmı?",["Bəli, 0-dır","Bəli, 1-dir","Xeyr"],2,"0-a bölmək mümkün olmadığı üçün onun qarşılıqlı tərsi yoxdur."]]},
 {title:"Qalıqlı Bölmə",symbol:"a = b·q + r",desc:"Tam bölünməyən ədədlərdə qalıq.",rule:"Bir ədəd digərinə tam bölünmürsə, qalıqlı bölmə alınır. Qalıq həmişə böləndən kiçik olmalıdır.",formula:"a = b • q + r , r < b\n42 = 8 • 5 + 2",examples:["42 : 8 → qismət 5, qalıq 2","47 : 6 → 47 = 6•7 + 5, qalıq 5","Hasılın qalığı: 25•45•38•18-in 11-ə bölünməsindən qalıq 6-dır. Çünki qalıqlar 3,1,5,7 → 3•1•5•7=105 → 105=9•11+6","Cəmin qalığı: 203+542+438-in 5-ə bölünməsindən qalıq 3-dür. Qalıqlar 3,2,3 → 3+2+3=8 → 8=1•5+3"],note:"Qalıq 0-dırsa, ədəd tam bölünür. Qalıq heç vaxt bölənə bərabər ola bilməz.",questions:[["47 : 6 bölməsində qalıq neçədir?",["6","5","1"],1,"47 = 6•7 + 5"],["a = b•q + r düsturunda r üçün hansı doğrudur?",["r > b","r < b","r = b"],1,"Qalıq həmişə böləndən kiçikdir."],["25-in 7-yə bölünməsindən qalıq?",["3","4","5"],1,"25 = 7•3 + 4"]]},
-{title:"Bölünmə Əlamətləri",symbol:"2,3,4,5,6,8,9,10,11",desc:"Ədədin bölünüb-bölünmədiyini tez tapmaq.",rule:"Bölmədən istifadə etmədən ədədin bölündüyünü yoxlamaq üçün bölünmə əlamətlərindən istifadə edirik.",formula:"2-yə: cüt ədədlər\n3-ə: rəqəmlər cəmi 3-ə bölünsə\n9-a: rəqəmlər cəmi 9-a bölünsə\n5-ə: sonu 0 və ya 5\n10-a: sonu 0",examples:["2-yə: 12, 34, 102, 1428","3-ə: 222, 456, 1008","4-ə: 512, 5124, 13716, 1200","5-ə: 615, 4850, 36435","6-ya: 306, 1842, 42534 — həm 2-yə, həm 3-ə bölünür","8-ə: son üç rəqəmi 8-ə bölünənlər","9-a: 459, 3627, 12501","10-a: 2560, 85690","11-ə: tək yerdəkilərin cəmi ilə cüt yerdəkilərin fərqi 0 və ya 11-ə bölünsə"],note:"9-a bölünən hər ədəd mütləq 3-ə bölünür, amma tərsı doğru deyil!",questions:[["513 hansına bölünür?",["5-ə","3-ə və 9-a","2-yə"],1,"5+1+3=9"],["Hansısı 4-ə bölünür?",["123","132","125"],1,"132-nin son iki rəqəmi 32, 4-ə bölünür."],["Hansısı 5-ə bölünür?",["123","130","131"],1,"Sonu 0 ilə bitir."]]},
-{title:"ƏBOB (Ən böyük ortaq bölen)",symbol:"ƏBOB",desc:"İki ədədi bölən ən böyük ədəd.",rule:"İki və ya daha çox ədədin bölündüyü ən böyük ədədə ƏBOB deyilir.",formula:"ƏBOB(12, 18) = 6\n12 = 2•2•3\n18 = 2•3•3\nOrtaklar: 2•3 = 6",examples:["ƏBOB(12,18)=6","ƏBOB(20,30)=10","ƏBOB(8,24)=8 — biri digərinə bölünürsə, ƏBOB kiçik ədəddir","24 və 36 m lentləri ən uzun bərabər parçalara bölmək: ƏBOB=12 m"],note:"Kəsrləri ixtisar edəndə və bərabər hissələrə böləndə ƏBOB-dən istifadə edirik.",questions:[["ƏBOB(20,30) neçədir?",["60","10","5"],1,"20 və 30-un ən böyük ortaq böləni 10-dur."],["ƏBOB(8,24) neçədir?",["8","24","4"],0,"8, 24-ə bölünür, ƏBOB kiçik ədəddir."]]},
+{title:"Bölünmə Əlamətləri",symbol:"2,3,4,5,6,8,9,10,11",desc:"Ədədin bölünüb-bölünmədiyini tez tapmaq.",rule:"Bölmədən istifadə etmədən ədədin bölündüyünü yoxlamaq üçün bölünmə əlamətlərindən istifadə edirik.",formula:"2-yə: cüt ədədlər\n3-ə: rəqəmlər cəmi 3-ə bölünsə\n9-a: rəqəmlər cəmi 9-a bölünsə\n5-ə: sonu 0 və ya 5\n10-a: sonu 0",examples:["2-yə: 12, 34, 102, 1428","3-ə: 222, 456, 1008","4-ə: 512, 5124, 13716, 1200","5-ə: 615, 4850, 36435","6-ya: 306, 1842, 42534 — həm 2-yə, həm 3-ə bölünür","8-ə: son üç rəqəmi 8-ə bölünənlər","9-a: 459, 3627, 12501","10-a: 2560, 85690","11-ə: tək yerdəkilərin cəmi ilə cüt yerdəkilərin fərqi 0 və ya 11-ə bölünsə"],note:"9-a bölünən hər ədəd mütləq 3-ə bölünür, amma tərsı doğru deyil!",questions:[["513 hansına bölünür?",["5-ə","3-ə və 9-a","2-yə"],1,"5+1+3=9"],["Hansısı 4-ə bölünür?",["123","132","125"],1,"132-nin son iki rəqəmi 32, 4-ə bölünür."],["Hansısı 5-ə bölünür?",["123","130","131"],1,"Sonu 0 ilə bitir."]]},{title:"ƏBOB (Ən böyük ortaq bölen)",symbol:"ƏBOB",desc:"İki ədədi bölən ən böyük ədəd.",rule:"İki və ya daha çox ədədin bölündüyü ən böyük ədədə ƏBOB deyilir.",formula:"ƏBOB(12, 18) = 6\n12 = 2•2•3\n18 = 2•3•3\nOrtaklar: 2•3 = 6",examples:["ƏBOB(12,18)=6","ƏBOB(20,30)=10","ƏBOB(8,24)=8 — biri digərinə bölünürsə, ƏBOB kiçik ədəddir","24 və 36 m lentləri ən uzun bərabər parçalara bölmək: ƏBOB=12 m"],note:"Kəsrləri ixtisar edəndə və bərabər hissələrə böləndə ƏBOB-dən istifadə edirik.",questions:[["ƏBOB(20,30) neçədir?",["60","10","5"],1,"20 və 30-un ən böyük ortaq böləni 10-dur."],["ƏBOB(8,24) neçədir?",["8","24","4"],0,"8, 24-ə bölünür, ƏBOB kiçik ədəddir."]]},
 {title:"ƏKOB (Ən kiçik ortaq bölünən)",symbol:"ƏKOB",desc:"Hər iki ədədə bölünən ən kiçik ədəd.",rule:"Hər iki ədədə bölünən ən kiçik ədədə ƏKOB deyilir.",formula:"ƏKOB(12, 18) = 36\nƏBOB(a,b) • ƏKOB(a,b) = a • b",examples:["ƏKOB(12,18)=36","ƏKOB(6,8)=24","ƏKOB(8,24)=24 — biri digərinə bölünürsə, ƏKOB böyük ədəddir","Biri 12 dəq, biri 18 dəq-dən bir gələn avtobus birlikdə 36 dəq-dən bir gələr"],note:"ƏKOB-u tapanda ortaq + ortaq olmayanların hamısını ən böyük qüvvətlə götürürük.",questions:[["ƏKOB(6,8) neçədir?",["48","24","2"],1,"6 və 8-ə bölünən ən kiçik ədəd 24-dür."],["ƏKOB(8,24) neçədir?",["8","24","192"],1,"24, 8-ə bölünür, ƏKOB böyük ədəddir."]]},
 {title:"Tam ədədlərin müqasiyəsi",symbol:"<  >",desc:"Mənfi və müsbət ədədləri müqayisə etmək.",rule:"Ədəd oxunda sağda olan ədəd böyükdür. Hər müsbət ədəd 0-dan və hər mənfi ədəddən böyükdür. Hər mənfi ədəd 0-dan kiçikdir.",formula:"... -3 < -2 < -1 < 0 < 1 < 2 < 3 ...",examples:["5 > -3","-4 < -1","0 > -7","-10 < -9 — çünki -10 daha solda","İki mənfi ədəddən modulu kiçik olan böyükdür: -2 > -5"],note:"Ən çox səhv: -10, -9-dan kiçikdir! Borc kimi fikirləş: 10 manat borc, 9 manat borcdan pisdir.",questions:[["Hansı böyükdür?",["-4 > -1","-1 > -4","Bərabərdir"],1,"-1 daha sağdadır."],["Hansı doğrudur?",["-5 > 0","0 > -5","-5 = 0"],1,"0 hər mənfi ədəddən böyükdür."]]},
 {title:"Tək və cüt ədədlər",symbol:"2n / 2n+1",desc:"2-yə bölünən və bölünməyən ədədlər.",rule:"2-yə tam bölünən ədədlər cüt, bölünməyənlər tək ədədlərdir.",formula:"Cüt: 2n = ..., -4, -2, 0, 2, 4, ...\nTək: 2n+1 = ..., -3, -1, 1, 3, ...",examples:["Cüt: 2, 4, 6, 8, 10, 100","Tək: 1, 3, 5, 7, 9, 101","Cüt + Cüt = Cüt","Tək + Tək = Cüt","Tək + Cüt = Tək","Cüt • istənilən = Cüt"],note:"0 cüt ədəddir! Çünki 0 : 2 = 0, qalıq 0-dır.",questions:[["Hansı tək ədəddir?",["12","15","20"],1,"15, 2-yə bölünmür."],["Tək + Tək = ?",["Tək","Cüt","0"],1,"3+5=8 — cüt alınır."],["0 hansı ədəddir?",["Tək","Cüt","Heç biri"],1,"0 cüt ədəddir."]]},
 {title:"Kəsrlər",symbol:"a/b",desc:"Bütövün hissəsi.",rule:"Kəsr bütövün bərabər hissələrindən birini və ya bir neçəsini göstərir. a — surət, b — məxrəc.",formula:"Kəsr = a / b\nSurət — neçə hissə götürdük\nMəxrəc — neçə bərabər hissəyə böldük",examples:["1/2 — yarım","1/4 — dörddə bir","3/4 — dörddə üç","Düzgün kəsr: 2/5 — surət < məxrəc","Düzgün olmayan kəsr: 7/4 — surət > məxrəc","Qarışıq ədəd: 1 3/4 = 7/4"],note:"Məxrəc heç vaxt 0 ola bilməz!",questions:[["Hansı düzgün kəsrdır?",["7/4","2/5","5/2"],1,"Surət məxrəcdən kiçikdir."],["1 3/4 qarışıq ədədi hansı kəsrdir?",["7/4","4/7","3/4"],0,"1 3/4 = (4+3)/4 = 7/4"]]},
 {title:"Kəsrin Əsas xassəsi",symbol:"a/b = a•k / b•k",desc:"Kəsrin dəyərini dəyişmədən böyütmək-kiçiltmək.",rule:"Kəsrin surət və məxrəcini eyni sıfırdan fərqli ədədə vursaq və ya bölsək, kəsrin qiyməti dəyişməz.",formula:"a/b = (a•k)/(b•k)\na/b = (a:k)/(b:k)",examples:["1/2 = 2/4 = 3/6 = 4/8","2/3 = 4/6 = 6/9","10/15 = 2/3 — surət və məxrəci 5-ə böldük","Kəsrləri ortaq məxrəcə gətirmək üçün bu xassədən istifadə edirik"],note:"Surət və məxrəci eyni ədədə vurmaq/bölmək lazımdır. Biri vurulub, biri bölünsə, kəsr dəyişər!",questions:[["1/2-yə bərabər olan kəsr hansıdır?",["2/3","3/6","4/3"],1,"Surət və məxrəci 3-ə vurduq."],["10/15-i sadələşdirsək?",["2/3","5/3","10/5"],0,"Hər ikisini 5-ə böldük."]]},
 {title:"Kəsrlərin ixtisarı",symbol:"÷ ƏBOB",desc:"Kəsri ən sadə hala gətirmək.",rule:"Kəsrin surət və məxrəcini onların ƏBOB-una bölməyə ixtisar deyilir.",formula:"12/18 = (12:6)/(18:6) = 2/3",examples:["12/18 = 2/3","20/30 = 2/3","24/36 = 2/3","15/25 = 3/5","İxtisar olunmayan kəsr: 3/7 — surət və məxrəc qarşılıqlı sadədir"],note:"İxtisar edəndə kəsrin qiyməti dəyişmir, sadəcə yazılışı sadələşir.",questions:[["12/18-i ixtisar et:",["2/3","3/2","6/9"],0,"12 və 18-in ƏBOB-u 6-dır."],["15/25-i ixtisar et:",["3/5","5/3","15/5"],0,"Hər ikisini 5-ə böldük."]]},
-{title:"Kəsirlərin müqasiyəsi",symbol:"<  >",desc:"Hansı kəsr böyükdür?",rule:"Məxrəcləri bərabər olan kəsrlərdən surəti böyük olan böyükdür. Surətləri bərabər olanlardan məxrəci kiçik olan böyükdür.",formula:"Məxrəc eynidirsə: 3/7 < 5/7\nSurət eynidirsə: 3/4 > 3/8\nFərqlidirsə: ortaq məxrəcə gətir",examples:["3/7 < 5/7","3/4 > 3/8 — eyni tortun 4-də biri, 8-də birindən böyükdür","1/2 və 2/3: 1/2=3/6, 2/3=4/6 → 1/2 < 2/3","1/2 = 0,5, 3/4 = 0,75 → 1/2 < 3/4"],note:"Fərqli məxrəcli kəsrləri müqayisə etmək üçün əvvəl ortaq məxrəcə gətir!",questions:[["Hansı böyükdür? 3/7 və 5/7",["3/7","5/7","Bərabərdir"],1,"Məxrəc eynidir, surəti böyük olan böyükdür."],["Hansı böyükdür? 1/2 və 1/4",["1/4","1/2","Bərabərdir"],1,"Surət eynidir, məxrəci kiçik olan böyükdür."
+{title:"Kəsirlərin müqasiyəsi",symbol:"<  >",desc:"Hansı kəsr böyükdür?",rule:"Məxrəcləri bərabər olan kəsrlərdən surəti böyük olan böyükdür. Surətləri bərabər olanlardan məxrəci kiçik olan böyükdür.",formula:"Məxrəc eynidirsə: 3/7 < 5/7\nSurət eynidirsə: 3/4 > 3/8\nFərqlidirsə: ortaq məxrəcə gətir",examples:["3/7 < 5/7","3/4 > 3/8 — eyni tortun 4-də biri, 8-də birindən böyükdür","1/2 və 2/3: 1/2=3/6, 2/3=4/6 → 1/2 < 2/3","1/2 = 0,5, 3/4 = 0,75 → 1/2 < 3/4"],note:"Fərqli məxrəcli kəsrləri müqayisə etmək üçün əvvəl ortaq məxrəcə gətir!",questions:[["Hansı böyükdür? 3/7 və 5/7",["3/7","5/7","Bərabərdir"],1,"Məxrəc eynidir, surəti böyük olan böyükdür."],["Hansı böyükdür? 1/2 və 1/4",["1/4","1/2","Bərabərdir"],1,"Surət eynidir, məxrəci kiçik olan böyükdür."]]},
+{title:"Qarışıq ədəd",symbol:"a b/c",desc:"Tam hissə və kəsr hissəsindən ibarət ədəd.",rule:"Tam hissə və düzgün kəsrdən ibarət ədədə qarışıq ədəd deyilir.",formula:"2 1/3 = 2 + 1/3\nTam hissə: 2\nKəsr hissəsi: 1/3",examples:["1 1/2 — bir tam yarım","2 3/4 — iki tam dörddə üç","3 1/5 — üç tam beşdə bir","4 2/7 — dörd tam yeddidə iki"],note:"Qarışıq ədəddə kəsr hissəsi düzgün kəsr olmalıdır.",questions:[["Hansı qarışıq ədəddir?",["5/3","2 1/3","3/2"],1,"2 1/3 tam hissə və düzgün kəsrdən ibarətdir."],["3 2/5 ədədinin tam hissəsi neçədir?",["2","3","5"],1,"Tam hissə 3-dür."],["Kəsr hissəsi 1/4 olan qarışıq ədəd hansıdır?",["2 1/4","1 2/4","4 1/2"],0,"2 1/4 ədədinin kəsr hissəsi 1/4-dür."]]},
+{title:"Qarışıq ədədin düzgün olmayan kəsrə çevrilməsi",symbol:"(a·c+b)/c",desc:"Qarışıq ədədi düzgün olmayan kəsrə çevirmək.",rule:"Tam hissəni məxrəcə vururuq, alınan hasilin üzərinə surəti əlavə edirik. Məxrəc dəyişmir.",formula:"a b/c = (a·c+b)/c\n2 1/3 = (2·3+1)/3 = 7/3",examples:["1 2/3 = 5/3","2 1/4 = 9/4","3 2/5 = 17/5","4 3/7 = 31/7"],note:"Tam hissə × məxrəc + surət. Məxrəc olduğu kimi qalır.",questions:[["2 1/3 düzgün olmayan kəsrə çevrildikdə nə alınır?",["5/3","7/3","6/3"],1,"2·3+1=7. Cavab 7/3-dür."],["1 2/5 hansı kəsrə bərabərdir?",["7/5","5/7","6/5"],0,"1·5+2=7. Cavab 7/5-dir."],["3 1/4 düzgün olmayan kəsrə çevrildikdə?",["12/4","13/4","7/4"],1,"3·4+1=13. Cavab 13/4-dür."]]},
+{title:"Düzgün olmayan kəsrin qarışıq ədədə çevrilməsi",symbol:"a/b = q r/b",desc:"Düzgün olmayan kəsri qarışıq ədədə çevirmək.",rule:"Surəti məxrəcə bölürük. Qismət tam hissə, qalıq surət olur. Məxrəc dəyişmir.",formula:"11/4 = 2 3/4",examples:["7/3 = 2 1/3","9/4 = 2 1/4","13/5 = 2 3/5","17/4 = 4 1/4"],note:"Qismət tam hissə, qalıq surət, bölən isə məxrəc olur.",questions:[["11/4 qarışıq ədədə çevrildikdə nə alınır?",["2 3/4","3 2/4","1 3/4"],0,"11:4=2, qalıq 3. Cavab 2 3/4-dür."],["14/5 hansı qarışıq ədədə bərabərdir?",["2 4/5","3 1/5","2 3/5"],0,"14:5=2, qalıq 4. Cavab 2 4/5-dir."],["17/3 qarışıq ədədə çevrildikdə?",["5 2/3","6 1/3","4 2/3"],0,"17:3=5, qalıq 2. Cavab 5 2/3-dür."]]},
+{title:"Kəsrin onluq kəsrə çevrilməsi",symbol:"a/b",desc:"Adi kəsri vergüllü ədədə çevirmək.",rule:"Adi kəsri onluq kəsrə çevirmək üçün surəti məxrəcə bölürük.",formula:"1/2 = 1:2 = 0,5\n3/4 = 3:4 = 0,75\n7/10 = 0,7",examples:["1/2 = 0,5","1/4 = 0,25","3/4 = 0,75","7/10 = 0,7","23/100 = 0,23","1/3 = 0,333..."],note:"Surəti məxrəcə böl. Bölmə bitirsə sonlu, təkrarlanırsa dövri onluq kəsr alınır.",questions:[["1/2 onluq kəsrə çevrildikdə nə alınır?",["0,2","0,5","1,2"],1,"1:2=0,5."],["3/4 hansı onluq kəsrə bərabərdir?",["0,34","0,75","0,25"],1,"3:4=0,75."],["7/10 onluq kəsrə çevrildikdə?",["0,07","7,0","0,7"],2,"7:10=0,7."]]}];
+
+(function () {
+  "use strict";
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function closeMenu() {
+    var menu = byId("menu");
+    if (menu) menu.classList.remove("open");
+  }
+
+  function showPage(id) {
+    var target = byId(id);
+    if (!target) return;
+
+    document.querySelectorAll(".page").forEach(function (page) {
+      page.classList.remove("active");
+    });
+
+    target.classList.add("active");
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openMenu() {
+    var menu = byId("menu");
+    if (menu) menu.classList.add("open");
+  }
+
+  function renderTopics() {
+    var list = byId("topic-list");
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    topics.forEach(function (topic, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "topic";
+
+      var title = document.createElement("strong");
+      title.textContent = (index + 1) + ". " + topic.title;
+
+      var description = document.createElement("small");
+      description.textContent = topic.desc;
+
+      button.appendChild(title);
+      button.appendChild(description);
+
+      button.addEventListener("click", function () {
+        openLesson(index);
+      });
+
+      list.appendChild(button);
+    });
+  }
+
+  function openLesson(index) {
+    var topic = topics[index];
+    var content = byId("lesson-content");
+
+    if (!topic || !content) return;
+
+    var questions = Array.isArray(topic.questions)
+      ? topic.questions
+      : [];
+
+    var html =
+      '<div class="card"><h2>' + topic.title + '</h2><p>' +
+      topic.desc + '</p><h3 style="margin-top:22px">📖 Qayda və izah</h3><p>' +
+      topic.rule + '</p><div class="formula">' + topic.formula +
+      '</div><h3>📝 Nümunələr</h3>' +
+      topic.examples.map(function (example) {
+        return '<div class="example">' + example + '</div>';
+      }).join("") +
+      '<div class="note"><b>Yadda saxla:</b><br>' + topic.note +
+      '</div></div><div class="card"><h2>✍️ Mövzu testi</h2>' +
+      '<p>Sualları cavablandır və nəticəni yoxla.</p><form id="topic-test">' +
+      questions.map(function (question, questionIndex) {
+        return '<div class="quiz-question"><p>' +
+          (questionIndex + 1) + '. ' + question[0] + '</p>' +
+          question[1].map(function (option, optionIndex) {
+            return '<label class="option"><input type="radio" name="q' +
+              questionIndex + '" value="' + optionIndex + '"> ' +
+              option + '</label>';
+          }).join("") + '</div>';
+      }).join("") +
+      '<button class="primary" type="submit">Cavabları yoxla</button>' +
+      '</form><div class="result" id="topic-result"></div></div>';
+
+    content.innerHTML = html;
+    showPage("lesson");
+
+    var form = byId("topic-test");
+    if (!form) return;
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var score = 0;
+      var output = "";
+
+      questions.forEach(function (question, questionIndex) {
+        var selected = form.querySelector(
+          'input[name="q' + questionIndex + '"]:checked'
+        );
+
+        var isCorrect = !!selected &&
+          Number(selected.value) === Number(question[2]);
+
+        if (isCorrect) score++;
+
+        output += '<div class="example"><b class="' +
+          (isCorrect ? "correct" : "wrong") + '">' +
+          (questionIndex + 1) + ". " +
+          (isCorrect ? "✓ Düzgün" : "✗ Yanlış") +
+          '</b><p>' + (question[3] || "İzah mövcud deyil.") +
+          '</p></div>';
+      });
+
+      var result = byId("topic-result");
+
+      result.innerHTML =
+        "<h3>Nəticə: " + score + " / " +
+        questions.length + "</h3>" + output;
+
+      var retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "primary";
+      retry.textContent = "Yenidən cəhd et";
+
+      retry.addEventListener("click", function () {
+        openLesson(index);
+      });
+
+      result.appendChild(retry);
+      result.style.display = "block";
+
+      form.querySelectorAll("input").forEach(function (input) {
+        input.disabled = true;
+      });
+
+      var submit = form.querySelector('button[type="submit"]');
+
+      if (submit) {
+        submit.disabled = true;
+        submit.style.opacity = ".5";
+      }
+
+      result.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    });
+  }
+
+  /* Düymələrin onclick funksiyalarını əlçatan edir */
+  window.showPage = showPage;
+  window.openMenu = openMenu;
+  window.closeMenu = closeMenu;
+  window.openLesson = openLesson;
+
+  function initialize() {
+    var menu = byId("menu");
+
+    if (menu) {
+      menu.addEventListener("click", function (event) {
+        if (event.target === menu) {
+          closeMenu();
+        }
+      });
+    }
+
+    var year = byId("year");
+
+    if (year) {
+      year.textContent = new Date().getFullYear();
+    }
+
+    renderTopics();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize);
+  } else {
+    initialize();
+  }
+
+})();
+</script>
+</body>
+</html>
